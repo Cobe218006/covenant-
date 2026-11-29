@@ -276,7 +276,10 @@ const Store = {
   load() {
     try {
       const raw = localStorage.getItem(this.KEY);
-      this.data = raw ? JSON.parse(raw) : this.blank();
+      // Shallow-merge onto blank() defaults so a save made before a new
+      // top-level field existed (e.g. externalCertLogs) doesn't crash
+      // every helper that expects that field to be present.
+      this.data = raw ? { ...this.blank(), ...JSON.parse(raw) } : this.blank();
     } catch { this.data = this.blank(); }
     return this.data;
   },
@@ -286,6 +289,7 @@ const Store = {
       users: [],              // { id, name, email, passwordHash, role, createdAt }
       session: null,          // { userId }
       progress: {},           // { userId: { lessonId: true } }
+      externalCertLogs: {},   // { userId: { certId: { loggedAt } } }
       attempts: {},           // { userId: [ { id, assessmentSlug, score, passed, submittedAt, responses } ] }
       credentials: [],        // { id, userId, level, title, issuedAt, payload, digestSha256, verifyToken, status, evidence }
       voiceSessions: [],      // { id, userId, scenario, persona, difficulty, turns:[], startedAt, endedAt, score }
@@ -307,6 +311,7 @@ const Store = {
   prospects(userId) { return this.data.prospects[userId] || (this.data.prospects[userId] = []); },
   attempts(userId) { return this.data.attempts[userId] || (this.data.attempts[userId] = []); },
   usage(userId) { return this.data.usage[userId] || (this.data.usage[userId] = []); },
+  externalCertLogs(userId) { return this.data.externalCertLogs[userId] || (this.data.externalCertLogs[userId] = {}); },
 };
 
 /* ─── Crypto (real SHA-256 via Web Crypto) ───────────────────── */
@@ -1874,58 +1879,123 @@ Views.passport = () => {
   `;
 };
 
-/* ─── External Certification Directory ───────────────────────
-   Third-party programs. AEO 9 does not issue these and they
-   never appear on the AEO 9 Credential Ladder. Status defaults
-   to UNVERIFIED because this list isn't checked against the
-   provider's site in real time — confirm current course names,
+/* ─── Industry Certifications (External Certification Directory) ───
+   Third-party programs, earned on the provider's own site. AEO 9
+   does not issue these, cannot verify completion, and they never
+   appear on the AEO 9 Credential Ladder. "Log as complete" is a
+   personal note on this device, not a verification — there is no
+   API check against the provider. Confirm current course names,
    pricing, and requirements at the official URL before relying
-   on it. ─────────────────────────────────────────────────── */
+   on it. ───────────────────────────────────────────────────── */
 const EXTERNAL_CERTS = [
-  { provider:'HubSpot Academy', topic:'Inbound marketing, CRM, content', url:'https://academy.hubspot.com/', cost:'Free' },
-  { provider:'HubSpot Academy', topic:'SEO', url:'https://academy.hubspot.com/courses/seo-training', cost:'Free' },
-  { provider:'Semrush Academy', topic:'SEO fundamentals & technical SEO', url:'https://www.semrush.com/academy/', cost:'Free' },
-  { provider:'Google Skillshop', topic:'Google Ads certifications', url:'https://skillshop.withgoogle.com/', cost:'Free' },
-  { provider:'Google Skillshop', topic:'Google Analytics certification', url:'https://skillshop.withgoogle.com/', cost:'Free' },
-  { provider:'Google Search Console', topic:'Search performance & indexing (tool, not a certification)', url:'https://search.google.com/search-console/about', cost:'Free' },
-  { provider:'Meta Blueprint', topic:'Digital marketing on Meta platforms', url:'https://www.facebook.com/business/learn', cost:'Free + paid tracks' },
-  { provider:'Microsoft Advertising', topic:'Search advertising certification', url:'https://about.ads.microsoft.com/', cost:'Free' },
-  { provider:'Ahrefs Academy', topic:'SEO training', url:'https://ahrefs.com/academy', cost:'Free' },
-  { provider:'Moz', topic:'SEO learning center', url:'https://moz.com/learn/seo', cost:'Free' },
-  { provider:'Canva Design School', topic:'Design fundamentals', url:'https://www.canva.com/designschool/', cost:'Free' },
+  { id:'amazon-ads', provider:'Amazon', group:'amazon', title:'Amazon Ads certifications',
+    category:'Advertising', jobSignal:'High for Amazon Ads / retail media',
+    description:'Employer-recognized for retail/e-comm media roles. Earn on Amazon Ads learning paths.',
+    url:'https://advertising.amazon.com/certification' },
+  { id:'amazon-dsp', provider:'Amazon', group:'amazon', title:'Amazon DSP / demand-side learning',
+    category:'Advertising', jobSignal:'Medium–High for retail media',
+    description:'Useful when roles touch programmatic or Amazon DSP.',
+    url:'https://advertising.amazon.com/certification' },
+  { id:'aws-cloud-practitioner', provider:'Amazon Web Services', group:'amazon', title:'AWS Cloud Practitioner (optional)',
+    category:'Cloud', jobSignal:'Medium for tech-adjacent roles',
+    description:'Recognized baseline if your AI SEO / automation work touches cloud. Not required for pure SEO.',
+    url:'https://aws.amazon.com/certification/certified-cloud-practitioner/' },
+  { id:'ga4-skillshop', provider:'Google', title:'Google Analytics (GA4) — Skillshop',
+    category:'Analytics', jobSignal:'Very High',
+    description:'Very often listed in marketing/SEO job posts.',
+    url:'https://skillshop.withgoogle.com/' },
+  { id:'google-ads', provider:'Google', title:'Google Ads certifications',
+    category:'Advertising', jobSignal:'Very High',
+    description:'Strong for paid search roles.',
+    url:'https://skillshop.withgoogle.com/' },
+  { id:'hubspot-inbound', provider:'HubSpot Academy', title:'Inbound / Marketing / AEO tracks',
+    category:'Inbound', jobSignal:'High',
+    description:'High recognition for agencies and B2B. Earn on HubSpot Academy only.',
+    url:'https://academy.hubspot.com/' },
+  { id:'semrush-seo', provider:'Semrush Academy', title:'SEO Toolkit / SEO foundations',
+    category:'SEO', jobSignal:'Medium–High for SEO roles',
+    description:'Respected for SEO tool fluency.',
+    url:'https://www.semrush.com/academy/' },
+  { id:'meta-blueprint', provider:'Meta', title:'Meta Blueprint',
+    category:'Social', jobSignal:'High for social/paid social',
+    description:'Strong for paid social roles.',
+    url:'https://www.facebook.com/business/learn' },
 ];
 
 Views.certifications = () => {
+  const user = Store.user();
+  const logs = user ? Store.externalCertLogs(user.id) : {};
+
+  const groupHeader = (group) => {
+    if (group !== 'amazon') return '';
+    return `
+      <div style="display:flex;align-items:baseline;gap:10px;margin:28px 0 12px">
+        <span class="eyebrow" style="color:var(--gold)">Amazon</span>
+        <span class="tag tag-VERIFIED">INCLUDED</span>
+        <span class="sub" style="font-size:12px">Ads + optional AWS</span>
+      </div>
+    `;
+  };
+
+  let lastGroup = undefined;
+  const cards = EXTERNAL_CERTS.map(c => {
+    const header = c.group !== lastGroup ? groupHeader(c.group) : '';
+    lastGroup = c.group;
+    const log = logs[c.id];
+    return header + `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+          <div>
+            <h3>${esc(c.title)}</h3>
+            <p class="sub" style="font-size:12px;margin-top:4px">${esc(c.provider)} · ${esc(c.category)} · Job signal: ${esc(c.jobSignal)}</p>
+          </div>
+          <span class="tag tag-UNKNOWN">THIRD-PARTY</span>
+        </div>
+        <p style="font-size:13px;margin-top:10px;color:var(--text-mute)">${esc(c.description)}</p>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px">Open official class →</a>
+          ${log
+            ? `<span class="tag tag-VERIFIED" style="cursor:pointer" onclick="toggleCertLog('${c.id}')" title="Logged ${esc(log.loggedAt.slice(0,10))} — click to undo">✓ Logged ${esc(log.loggedAt.slice(0,10))}</span>`
+            : `<button class="btn" style="font-size:12px;padding:6px 12px" onclick="toggleCertLog('${c.id}')">Log as complete</button>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+
   return `
-    <h1>External Certification Directory</h1>
-    <p class="sub">Third-party programs. AEO 9 does not issue these credentials.</p>
+    <h1>Industry Certifications</h1>
+    <p class="sub">These are earned on the provider's site, not inside AEO 9. Log them here after you pass.</p>
 
     <div class="alert alert-warn" style="margin-top:20px;font-size:12px">
-      <strong>These are not AEO 9 credentials.</strong> They never appear on your Credential Ladder or Skill Passport.
-      Every row below is marked <span class="tag tag-UNKNOWN" style="margin:0 4px">UNVERIFIED</span> because this list is
-      not checked against the provider's site in real time — course names, pricing, and requirements change.
-      Confirm current details at the official URL before relying on this list.
+      <strong>Employers recognize vendor certs — not our local course credit alone.</strong>
+      AEO 9 does not issue these, and "Log as complete" is a personal note on this device, not a verification —
+      there is no check against the provider. Every row is marked
+      <span class="tag tag-UNKNOWN" style="margin:0 4px">THIRD-PARTY</span> and never appears on your
+      AEO 9 Credential Ladder or Skill Passport. Confirm current course names, pricing, and requirements
+      at the official URL before relying on this list.
     </div>
 
-    <div class="list" style="margin-top:20px">
-      ${EXTERNAL_CERTS.map(c => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
-            <div>
-              <h3>${esc(c.provider)}</h3>
-              <p class="sub" style="font-size:12px;margin-top:4px">${esc(c.topic)}</p>
-            </div>
-            <span class="tag tag-UNKNOWN">UNVERIFIED</span>
-          </div>
-          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-mute)">
-            <span>${esc(c.cost)}</span>
-            <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Official site →</a>
-          </div>
-        </div>
-      `).join('')}
+    <div class="list" style="margin-top:12px">${cards}</div>
+
+    <div class="card" style="margin-top:24px;background:var(--obsidian-100)">
+      <p class="eyebrow">Resume rule</p>
+      <p style="font-size:13px;margin-top:8px">
+        List Amazon Ads / Google / HubSpot / Semrush / Meta by their real names.
+        List AEO 9 only as training or portfolio — not as a substitute for those certs.
+      </p>
     </div>
   `;
 };
+
+function toggleCertLog(certId) {
+  const user = Store.user();
+  if (!user) return;
+  const logs = Store.externalCertLogs(user.id);
+  if (logs[certId]) delete logs[certId];
+  else logs[certId] = { loggedAt: new Date().toISOString() };
+  Store.save();
+  render();
+}
 
 // ── Public verify ─────────────────────────────────────────────
 Views.verify = () => {
