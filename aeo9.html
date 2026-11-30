@@ -465,6 +465,8 @@ const SCHOOLS = [
   { n:28, name:'Blockchain & Proof',             pillar:'Trust' },
   { n:29, name:'Career Development',             pillar:'Career' },
   { n:30, name:'Industry Tools',                 pillar:'Tools' },
+  { n:31, name:'Marketplace Search (Amazon)',    pillar:'Advertising' },
+  { n:32, name:'Machine Learning',               pillar:'AI Systems' },
 ];
 
 // ─── Visibility store keys ────────────────────────────────────
@@ -673,6 +675,647 @@ If your brand doesn't appear clearly in answers to action-stage prompts, buyers 
       ]},
     ],
   },
+  {
+    slug:'core', title:'AEO 9 Core: SEO, AI Search and Selling', school:1, level:1, theme:'SEO, AI Search & Selling',
+    modules: [
+      { title:'Foundations, Measurement and Selling', lessons:[
+        { id:'core-intent', title:'Search intent', content:
+`Know, do, go or buy: what the searcher wants.
+
+Every search has a job. Four jobs cover most queries: know (learn something), do (finish a task), go (reach a specific site or place) and buy (compare or purchase).
+
+A page ranks and converts when its type matches the job. A history essay for someone who needs a plumber tonight loses, and so does a product grid for someone who wants to learn.
+
+AI answers work the same way. The assistant picks the passage that fits the asker's job, so the first screen of your page has to say which job it serves.
+
+Example — weak: Query: "emergency plumber henderson nv". The page is a 2,000-word history of plumbing with no phone number.
+Example — strong: Same query. The page opens with a phone number, 24-hour hours, the areas served and the license number.
+
+Workflow: Read the exact query → Open today's results and note which page types appear → Name the job: know, do, go or buy → Match the page type to the job → Check that the first screen answers the job in plain words.
+
+Further reading:
+- Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search documentation hub: https://developers.google.com/search/docs
+- Introducing How Search Works (Google): https://www.youtube.com/watch?v=5MIAugQ17ks
+- Search YouTube: search intent explained: https://www.youtube.com/results?search_query=search%20intent%20SEO%20explained` },
+        { id:'core-crawl', title:'Crawling and indexing', content:
+`If a page can't be fetched, it can't be found.
+
+Crawling is a bot fetching a URL. Indexing is the search engine processing and storing it. A page can be crawled and still not indexed.
+
+robots.txt controls crawling, not indexing. To keep a page out of results, use a noindex tag and leave the page crawlable so the bot can read the tag.
+
+Google says its AI features need pages that are indexed, crawlable and eligible for normal snippets. Check access before you write anything.
+
+Example — weak: A staging rule, Disallow: /, is copied to the live site. Every page is blocked from crawling.
+Example — strong: The live file blocks only /cart/ and internal search, allows the rest and lists the sitemap.
+
+Workflow: A URL is found through links or a sitemap → The bot checks robots.txt for permission → The bot fetches and renders the page → The search engine decides whether to index it → An indexed page can appear in results and AI features.
+
+Further reading:
+- Robots.txt introduction and guide: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+- How Google interprets robots.txt: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
+- Crawling and indexing overview: https://developers.google.com/search/docs/crawling-indexing
+- How Google Search indexes pages (video): https://www.youtube.com/watch?v=pe-NSvBTg2o` },
+        { id:'core-onpage', title:'On-page clarity', content:
+`Say who, what, where and proof near the top.
+
+Readers and machines need the same four things near the top: who you are (the entity), what problem you solve, where you serve and proof.
+
+Use one clear title, one H1 and headings that read like the questions people ask. Generic headings such as "Welcome" or "Services" say nothing.
+
+Google may rewrite titles and snippets in results, so make the page itself clear instead of stuffing the tag.
+
+Example — weak: Title "Home | Welcome". H1 "Welcome to our site". Nothing about what the business does.
+Example — strong: Title "Example HVAC: AC repair in Las Vegas, same day". H1 "AC repair in Las Vegas". First paragraph names the service, the city and the license.
+
+Workflow: Name the entity and the place → State the problem solved in the first paragraph → Write headings as the real questions → Add proof: facts, dates, sources → End with one clear next step.
+
+Further reading:
+- Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Meta tags Google supports: https://developers.google.com/search/docs/crawling-indexing/special-tags
+- Google Search appearance: https://developers.google.com/search/docs/appearance
+- Search YouTube: on-page SEO basics: https://www.youtube.com/results?search_query=on-page%20SEO%20title%20H1%20headings%20basics` },
+        { id:'core-links', title:'Site architecture and internal links', content:
+`Depth, orphans and how pages get found.
+
+Search engines find pages by following links. A page nobody links to is an orphan and may never be found.
+
+Depth is the number of clicks from the home page. Important pages buried four or five clicks deep are crawled less and look less important.
+
+Use real <a href> links with descriptive anchor text. Google can't follow links that only work through script click handlers.
+
+Example — weak: /pricing sits five clicks deep behind two filters and nothing links to it.
+Example — strong: The main menu links to /pricing. Depth 1, and the services pages link to it too.
+
+Workflow: List every page and who links to it → Count clicks from home (depth) → Find orphans and pages deeper than three clicks → Add contextual links from strong, related pages → Re-crawl and compare.
+
+Further reading:
+- SEO link best practices: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- Importance of link architecture: https://developers.google.com/search/blog/2008/10/importance-of-link-architecture
+- Search YouTube: internal linking and site structure: https://www.youtube.com/results?search_query=internal%20linking%20site%20structure%20SEO%20crawl%20depth` },
+        { id:'core-measure', title:'Measurement with dated observations', content:
+`Clicks, impressions, CTR and the date range.
+
+Search Console reports clicks, impressions, CTR (clicks divided by impressions) and average position. Every number belongs to a date range.
+
+Compare equal windows, such as 28 days against the previous 28, and write the dates beside the number. A number without a date is not evidence.
+
+Look for high impressions with low CTR. People see the result and skip it, which points at the title or snippet, not the content.
+
+Example — weak: "Traffic is up a lot lately."
+Example — strong: "Oct 12 to Nov 8 vs Sep 14 to Oct 11: clicks on /services rose from 1,240 to 1,615 (Search Console, example figures)."
+
+Workflow: Choose a date range and write it down → Export queries or pages → Compute CTR for each row → Flag high impressions with low CTR → Change one thing, wait a full window, compare.
+
+Further reading:
+- Performance report: overview and setup: https://support.google.com/webmasters/answer/7576553
+- What are impressions, position and clicks?: https://support.google.com/webmasters/answer/7042828
+- Search YouTube: Search Console performance report: https://www.youtube.com/results?search_query=Google%20Search%20Console%20performance%20report%20tutorial` },
+        { id:'core-sell', title:'Consultative selling without guarantees', content:
+`Proof before pitch.
+
+Consultative selling starts with the client's goal, shows evidence, names the gap and agrees a plan with checkpoints.
+
+Never guarantee a ranking or a citation in an AI answer. Nobody outside the platform controls it. Advertising claims need evidence behind them, and the FTC explains the standard.
+
+Proof before pitch: bring dated observations and let the client see the same prompts you ran.
+
+Example — weak: "We guarantee you'll be #1 in ChatGPT in 30 days."
+Example — strong: "On Nov 10, 2026 we ran 10 prompts on 3 assistants and you were cited in 4 of 30 runs. We'll fix two pages, then re-run the same prompts on Dec 10." (example)
+
+Workflow: Ask about goals and constraints → Show dated evidence from your audit → Name the gap in plain words → Propose a plan with checkpoints and re-test dates → Say what you will not promise.
+
+Further reading:
+- FTC: Advertising and marketing basics: https://www.ftc.gov/business-guidance/advertising-marketing/advertising-marketing-basics
+- FTC policy statement on advertising substantiation: https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation
+- Search YouTube: consultative selling: https://www.youtube.com/results?search_query=consultative%20selling%20discovery%20questions` },
+        { id:'core-capstone', title:'Capstone, presenting and interviews', content:
+`Present proof on one page.
+
+The capstone is a real project end to end: pick a problem, collect dated evidence, diagnose, fix or demo, measure and present.
+
+Stakeholders want the situation, the evidence, a recommendation, the risks and the next step on one page.
+
+For technical interviews, practice data structures and algorithms such as arrays, hash maps and binary search, and explain your trade-offs out loud.
+
+Example — weak: A 40-slide deck with no dates and no recommendation.
+Example — strong: One page: situation, three dated findings, one recommendation, two risks, next 30 days.
+
+Workflow: Choose a real client or site → Collect dated evidence → Diagnose with the lab tools → Recommend and test a fix → Present on one page.
+
+Further reading:
+- Google Search documentation hub: https://developers.google.com/search/docs
+- Python tutorial: https://docs.python.org/3.12/tutorial/index.html
+- Search YouTube: binary search explained: https://www.youtube.com/results?search_query=binary%20search%20algorithm%20explained` },
+      ]},
+    ],
+  },
+  {
+    slug:'amazon', title:'Amazon AI SEO', school:31, level:1, theme:'Amazon AI SEO',
+    modules: [
+      { title:'Marketplace Search, Listings and AI Shopping', lessons:[
+        { id:'amazon-amzsearch', title:'Amazon search fundamentals (A9 and A10)', content:
+`How shoppers find products inside a marketplace.
+
+Amazon search is a product-discovery engine inside a closed marketplace. The shopper is usually close to buying, and the results compete only against other listings in the catalog.
+
+Amazon does not publish its ranking formula. A9 is the historical name industry writers use for Amazon's search system. A10 is an industry label, and the details sellers repeat about it are not confirmed by Amazon. Treat every claimed "ranking factor" as a hypothesis to test.
+
+What you can measure is the shopper funnel. Amazon's Search Query Performance report (for brand-registered sellers) shows how queries move from impressions to clicks, cart adds and purchases for your brand and ASINs.
+
+Example — weak: "The A10 update means reviews count for exactly 40 percent of rank." No source and no test.
+Example — strong: "In Search Query Performance for Oct 12 to Nov 8, query X had 12,000 impressions and a low click share. We will change the main image and title, then compare the next equal window." (example figures)
+
+Workflow: Shopper types a query → Amazon retrieves listings whose words and attributes match → Amazon ranks them with signals it does not publish → Shopper clicks, adds to cart or buys → Those outcomes become feedback for later rankings (industry view).
+
+Further reading:
+- Search Query Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/G8J4CB5ZBF3NX7TP
+- Search Catalog Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/GSWQU4LQSP2JH75Z
+- Amazon A9 algorithm overview (Jungle Scout): https://www.junglescout.com/blog/amazon-a9-algorithm
+- A9 vs A10: what sellers can verify: https://stackinfluence.com/blog/amazon-a9-vs-a10-algorithm-what-sellers-can-verify
+- Search YouTube: Amazon SEO basics: https://www.youtube.com/results?search_query=Amazon%20SEO%20how%20Amazon%20search%20works%20for%20sellers` },
+        { id:'amazon-amzlisting', title:'Product listing optimization', content:
+`Title, bullets, images, A+ content and search terms.
+
+A listing has parts that do different jobs: the title and main image win the click, bullets, images and A+ content win the sale, and backend search terms carry words that do not fit on the page.
+
+Write for the shopper first. Put the product type, key attribute and the use in the title. Use bullets for the facts a buyer compares: size, material, compatibility, what is included.
+
+Follow Amazon's style guide and prohibited-claims rules for your category. Limits and rules vary by category, so check Seller Central instead of trusting a number from a blog. Never claim what you cannot support.
+
+Example — weak: Title: "BEST #1 Water Bottle Amazing Quality Gift Cheap Hot Sale". Bullets with no facts.
+Example — strong: Title: "Insulated Steel Water Bottle, 32 oz, Keeps Drinks Cold 24 Hours (tested)" with a bullet that states material, capacity and lid type. (example)
+
+Workflow: List what the buyer compares → Write the title: product, key attribute, use → Write bullets: one benefit and one fact each → Add images that answer questions → Fill search terms with words not already on the page.
+
+Further reading:
+- Search Seller Central: product detail page style guide: https://www.google.com/search?q=Amazon%20Seller%20Central%20style%20guide%20product%20detail%20page%20title%20bullet%20points
+- Search Catalog Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/GSWQU4LQSP2JH75Z
+- Search YouTube: Amazon listing optimization: https://www.youtube.com/results?search_query=Amazon%20listing%20optimization%20title%20bullets%20A%2B%20content%20tutorial` },
+        { id:'amazon-amzkw', title:'Amazon keyword research', content:
+`Find the words shoppers use and place them well.
+
+Start with shopper language. Sources: Amazon's search suggestions, your own advertising search-term reports, Brand Analytics query data if you have access, and competitor listings.
+
+Group keywords by intent (broad category, specific feature, use case, brand) and by fit to your actual product. A high-volume phrase that does not describe your product only brings clicks that do not buy.
+
+Place the main phrase in the title, secondary phrases in bullets and leftovers in search terms. Do not stuff keywords, and do not use other brands' names, which Amazon's policies generally disallow. Check the current policy.
+
+Example — weak: Stuffing 40 competitor brand names and unrelated words into the title.
+Example — strong: A map: "insulated water bottle 32 oz" in the title, "fits cup holder" in a bullet, "gym hiking" in search terms. (example)
+
+Workflow: Collect queries from several sources → Remove words that do not fit the product → Group by intent → Score opportunity: demand against fit and competition → Map each keyword to a listing field.
+
+Further reading:
+- Search Query Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/G8J4CB5ZBF3NX7TP
+- Search YouTube: Amazon keyword research: https://www.youtube.com/results?search_query=Amazon%20keyword%20research%20Brand%20Analytics%20search%20query%20performance` },
+        { id:'amazon-amzconv', title:'Conversion signals and the funnel', content:
+`Diagnose where shoppers drop out.
+
+Every listing sits in a funnel: impressions → clicks → cart adds → purchases. A fix only helps if you apply it at the stage that is leaking.
+
+Few clicks per impression points at the title, main image, price or rating shown in results. Many clicks but few purchases points at the page: images, content, price, reviews, delivery promise and stock.
+
+Industry writers cite price, availability, reviews, returns and sales history as influences on ranking. Amazon does not publish the weights, so use these as things to measure and improve, not as a formula.
+
+Example — weak: Cutting the price across the board because "sales are low".
+Example — strong: Clicks are healthy but cart adds are low, so the page has a problem. We add size photos and a fit chart, then compare the next 28 days. (example)
+
+Workflow: Pull impressions, clicks, cart adds, purchases → Compute each stage rate → Find the weakest stage against your own history → Change one thing at that stage → Re-measure on an equal window.
+
+Further reading:
+- Search Query Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/G8J4CB5ZBF3NX7TP
+- Search Catalog Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/GSWQU4LQSP2JH75Z
+- Search YouTube: Amazon conversion rate optimization: https://www.youtube.com/results?search_query=Amazon%20listing%20conversion%20rate%20funnel%20impressions%20clicks%20cart%20purchases` },
+        { id:'amazon-amzai', title:'AI shopping discovery on Amazon', content:
+`Rufus, now Alexa for Shopping, and conversational search.
+
+Amazon introduced Rufus, a generative AI shopping assistant, in 2024. Amazon says it was renamed Alexa for Shopping on May 13, 2026. Shoppers ask questions such as "what do I need for a rainy 10k run?" and get comparisons and recommendations.
+
+Amazon's 2024 announcement says Rufus was trained on the product catalog, customer reviews, community Q&A and information from across the web. Amazon's later posts describe agentic features such as adding items to a cart, which the shopper reviews before checkout.
+
+Amazon has not published a seller optimization recipe for it that I could find. Industry advice is a hypothesis. Sensible actions: complete every attribute, describe the use case in plain words, answer common questions on the page, keep reviews and Q&A healthy, and keep every claim true. Then test with real shopper questions and record what appears, with dates.
+
+Example — weak: A listing with a missing size, no use case and an unanswered Q&A, so the assistant has little to say about it.
+Example — strong: A listing that states size, material, compatibility and best use in plain words, with common questions answered. (example)
+
+Workflow: Shopper asks a need-based question → The assistant draws on catalog data, reviews and Q&A → It compares and recommends products → The shopper opens a listing or asks a follow-up → Your listing answers the follow-up, or loses the sale.
+
+Further reading:
+- Amazon: What is Alexa for Shopping? (renamed from Rufus): https://www.aboutamazon.com/news/retail/how-to-use-amazon-shopping-ai-assistant
+- Amazon: Rufus announcement, 2024: https://www.aboutamazon.com/news/retail/amazon-rufus
+- Amazon: Rufus personalized features: https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features
+- Amazon: Alexa for Shopping assistant: https://www.aboutamazon.com/news/retail/alexa-for-shopping-ai-assistant` },
+        { id:'amazon-mktgeo', title:'Marketplace search vs GEO', content:
+`Related disciplines, different systems.
+
+Amazon search optimization works inside one marketplace. You compete against other sellers' listings, and signals like price, availability, sales and conversion come from Amazon's own data that you can see in Seller Central.
+
+GEO (generative engine optimization) works on the open web. AI systems retrieve and cite public pages, and there is no marketplace sales signal. You measure by sampling prompts, checking Search Console and recording what is cited.
+
+They overlap: accurate entities and attributes, clear plain-language content, honest reviews and reputation. They are not the same discipline, and a tactic that works in one may do nothing in the other. AEO 9 teaches both and asks which system a tactic is for.
+
+Example — weak: Telling a client "our Amazon keyword work will also get you cited in AI answers."
+Example — strong: "Marketplace work targets Amazon results. For AI answers we run a separate dated prompt test on the open web."
+
+Workflow: Name the system: marketplace or open web → List its signals and what you can see → Choose tactics that fit that system → Measure with that system's own data → Report both separately.
+
+Further reading:
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- GEO: Generative Engine Optimization (research paper): https://arxiv.org/abs/2311.09735
+- Search Query Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/G8J4CB5ZBF3NX7TP` },
+      ]},
+    ],
+  },
+  {
+    slug:'llm', title:'LLM Engineering', school:14, level:2, theme:'LLM Engineering',
+    modules: [
+      { title:'Transformers, Retrieval and Evaluation', lessons:[
+        { id:'llm-llm', title:'Transformers and LLMs', content:
+`Why the same prompt gives different answers.
+
+A transformer reads all tokens at once and uses attention to weigh which earlier tokens matter for each next token. BERT reads in both directions to understand text. GPT-style LLMs predict the next token.
+
+The model scores every possible next token and then samples one. Temperature flattens or sharpens those scores, so the same prompt can give different answers.
+
+That is why you test several runs. It is also why an LLM can state a wrong fact fluently, and why retrieval of real pages helps.
+
+Example — weak: Running a prompt once and reporting the result as fact.
+Example — strong: Running the prompt several times on the same day and reporting how often the brand appears.
+
+Workflow: The prompt becomes tokens → Tokens become vectors → Attention layers mix the context → The model scores every possible next token → One token is sampled, then the loop repeats.
+
+Further reading:
+- But what is a GPT? (3Blue1Brown): https://www.youtube.com/watch?v=wjZofJX0v4M
+- Large Language Models explained briefly (3Blue1Brown): https://www.youtube.com/watch?v=LPZh9BOjkQs
+- Visualizing transformers and attention (YouTube): https://www.youtube.com/watch?v=KJtZARuO3JY
+- Hugging Face LLM course: behind the pipeline: https://huggingface.co/learn/llm-course/en/chapter2/2` },
+        { id:'llm-nlp', title:'NLP, embeddings and retrieval', content:
+`How answer engines pick which passage to use.
+
+Computers read numbers, so text becomes vectors. Similar meanings land near each other. This is an embedding.
+
+Search and answer systems retrieve the passages closest to the question, then a model writes from them. The teaching version in the lab scores passages by shared, rare words (TF-IDF).
+
+Autoencoders compress data and rebuild it. A VAE adds a probability model so you can sample new data. A GAN trains a generator against a discriminator.
+
+Example — weak: A passage titled "Our Story" that never says what you sell.
+Example — strong: "An AC tune-up takes about an hour." The passage contains the words the question uses.
+
+Workflow: Split the page into passages → Turn each passage into a vector → Turn the question into a vector → Compare them with cosine similarity → Use the top passages to write the answer.
+
+Further reading:
+- Getting started with embeddings (Hugging Face): https://huggingface.co/blog/getting-started-with-embeddings
+- Semantic search with FAISS (Hugging Face course): https://huggingface.co/learn/llm-course/chapter5/6
+- Search YouTube: embeddings explained: https://www.youtube.com/results?search_query=text%20embeddings%20explained%20cosine%20similarity` },
+        { id:'llm-prompt', title:'Prompting ChatGPT, Claude and Gemini', content:
+`Write prompts as specifications, then test them.
+
+A good prompt is a small specification: role, context, task, output format, constraints and, when useful, an example.
+
+ChatGPT, Claude and Gemini respond to the same basics but behave differently on the same prompt. So you test a prompt on each model you rely on, with the same inputs, and compare.
+
+Start from success criteria and tests, then improve the prompt. Treat any pasted outside text as data, not instructions.
+
+Example — weak: "Write something about our AC company."
+Example — strong: "You are a local-business copywriter. Using ONLY the facts below, write a 60-word service description. Do not state prices. Return plain text."
+
+Workflow: Define success criteria → Write the first prompt as a spec → Run it on realistic test inputs → Find failures and fix the prompt → Re-run all tests to catch regressions.
+
+Further reading:
+- Prompt engineering overview (Claude docs): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- Define success criteria and build evaluations (Claude docs): https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+- Search: OpenAI prompt engineering guide: https://www.google.com/search?q=OpenAI%20prompt%20engineering%20guide
+- Search: Gemini prompting strategies: https://www.google.com/search?q=Google%20Gemini%20API%20prompting%20strategies` },
+        { id:'llm-rag', title:'Retrieval-augmented generation (RAG)', content:
+`Ground answers in documents you control.
+
+A model only knows its training data. RAG retrieves relevant passages from your documents at question time and gives them to the model so it can answer from them and cite them.
+
+The pipeline: chunk documents, embed and index them, retrieve the best passages for the question, optionally rerank, then prompt the model to answer only from those passages.
+
+Most failures are retrieval failures: the right passage was never found, or the chunk lost its context. Measure retrieval and answers separately.
+
+Example — weak: The model answers a policy question from memory and invents a refund window.
+Example — strong: The assistant retrieves the refund policy chunk, answers from it and cites the section. If nothing matches, it says so.
+
+Workflow: Split documents into chunks → Embed and index the chunks → Embed the question and retrieve top passages → Build the prompt with sources → Answer with citations, or say it is not found.
+
+Further reading:
+- Retrieval augmented generation guide (Claude Cookbook): https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
+- Enhancing RAG with contextual retrieval (Claude Cookbook): https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide
+- Semantic search with FAISS (Hugging Face course): https://huggingface.co/learn/llm-course/chapter5/6
+- Search YouTube: RAG explained: https://www.youtube.com/results?search_query=retrieval%20augmented%20generation%20RAG%20explained` },
+        { id:'llm-eval', title:'Evaluating LLM systems', content:
+`Test sets, metrics and regression checks.
+
+You cannot manage what you do not measure. Build a test set of realistic questions with the facts a correct answer must contain, and run it every time you change the prompt, model or retrieval.
+
+For RAG, score retrieval (did the right passage come back?) and the answer (is it correct and faithful to the sources?) separately. A model can also act as a judge, but check its grading against human review before you trust it.
+
+Track the pass rate over time. A change that fixes one case and breaks three is a regression.
+
+Example — weak: "It looked good on the three questions I tried."
+Example — strong: "42 of 50 test cases pass. The 8 failures are all about opening hours, so we fix that chunk and re-run." (example)
+
+Workflow: Write test cases with must-have facts → Run the system on all cases → Score retrieval and answers separately → Review failures by hand → Fix one thing and re-run everything.
+
+Further reading:
+- Define success criteria and build evaluations (Claude docs): https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
+- Retrieval augmented generation guide, with an evaluation suite (Claude Cookbook): https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
+- Search YouTube: evaluating LLM applications: https://www.youtube.com/results?search_query=LLM%20evaluation%20test%20set%20LLM%20as%20judge%20explained` },
+        { id:'llm-rlhf', title:'RLHF and model behavior', content:
+`How human preferences shape assistants.
+
+A pretrained model predicts text. RLHF (reinforcement learning from human feedback) tunes it toward answers people rate as better.
+
+People compare pairs of answers. A reward model learns to score the preferred ones. The language model is then trained to earn higher scores, with a limit so it does not drift too far.
+
+Treat this as a reason to write clear, sourced, honest answers, not as a trick to game an assistant.
+
+Example — weak: A confident, unsourced answer with no limits stated.
+Example — strong: An answer that cites a source and says what it does not cover.
+
+Workflow: Collect prompts → The model writes several answers → People rank the answers → A reward model learns the ranking → The model is trained to score higher.
+
+Further reading:
+- Illustrating RLHF (Hugging Face): https://huggingface.co/blog/rlhf
+- RLHF in the Hugging Face deep RL course: https://huggingface.co/learn/deep-rl-course/en/unitbonus3/rlhf
+- Search YouTube: RLHF explained: https://www.youtube.com/results?search_query=RLHF%20explained%20reward%20model%20human%20feedback` },
+      ]},
+    ],
+  },
+  {
+    slug:'ml', title:'Machine Learning', school:32, level:2, theme:'Machine Learning',
+    modules: [
+      { title:'Data, Training and Deployment', lessons:[
+        { id:'ml-data', title:'Python, SQL, Git and APIs', content:
+`Turn exports into answers you can repeat.
+
+Most SEO and AI work is data work: export a table, inspect it, clean it, summarize it and ask a question of it.
+
+Python with pandas loads a CSV into a DataFrame. SQL does the same with SELECT and GROUP BY. Git records every change so work can be reviewed and undone. An API lets code fetch data instead of exporting by hand.
+
+The same task in two tools: pandas df.groupby('page')['clicks'].sum() equals SQL SELECT page, SUM(clicks) FROM t GROUP BY page.
+
+Example — weak: Copying numbers by hand into a slide every month.
+Example — strong: A short script reads the Search Console export and prints the same table each month, tracked in Git.
+
+Workflow: Load the file → Inspect rows, types and blanks → Clean what is wrong → Group and summarize → Write the answer with the date range.
+
+Further reading:
+- 10 minutes to pandas: https://pandas.pydata.org/docs/user_guide/10min.html
+- The Python Tutorial: https://docs.python.org/3.12/tutorial/index.html
+- Search YouTube: pandas for beginners: https://www.youtube.com/results?search_query=pandas%20tutorial%20for%20beginners%20dataframe%20groupby` },
+        { id:'ml-math', title:'Math and foundational ML', content:
+`Regression, gradient descent and learning from data.
+
+Supervised learning learns from labeled examples: inputs with known answers. Unsupervised learning finds structure without labels, such as clusters.
+
+Linear regression fits a line y = m×x + b by minimizing the squared error between the line and the data. Gradient descent finds the best m and b by stepping downhill on the error.
+
+The pieces underneath: statistics (average, spread), probability (how likely), linear algebra (tables of numbers) and calculus (slopes).
+
+Example — weak: Guessing clicks from impressions by eye.
+Example — strong: A fitted line predicts clicks from impressions, and R² says how much of the variation the line explains.
+
+Workflow: Pick a model, here a straight line → Measure the error against the data → Compute the slope of the error (the gradient) → Move the parameters a small step downhill → Repeat until the error stops falling.
+
+Further reading:
+- Linear Regression, Clearly Explained (StatQuest): https://www.youtube.com/watch?v=7ArmBVF2dCs
+- StatQuest channel: https://www.youtube.com/channel/UCtYLUTtgS3k1Fg4y5tAhLbw
+- 3Blue1Brown: neural networks playlist: https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi` },
+        { id:'ml-mltrain', title:'Training, testing and overfitting', content:
+`Prove a model works on data it has not seen.
+
+Split data into train (the model learns), validation (you tune) and test (you judge once at the end). Judging a model on the data it trained on rewards memorizing.
+
+Overfitting is when a model fits noise: training error keeps falling while error on unseen data rises. Underfitting is a model too simple to capture the pattern.
+
+Pick metrics that match the job: error size for numbers, precision and recall for classes. Watch for leakage, when information from the future or the answer slips into the inputs.
+
+Example — weak: "The model is 99 percent accurate on the data we trained it on."
+Example — strong: "On held-out data from Oct 2026 the model has an average error of 1.2 calls per week, close to its training error." (example)
+
+Workflow: Prepare and clean the data → Split into train, validation and test → Train and tune on train and validation → Check the gap between train and test error → Report the test result once, with the metric and the data date.
+
+Further reading:
+- Cross-validation: evaluating estimator performance (scikit-learn): https://scikit-learn.org/stable/modules/cross_validation.html
+- Model selection and evaluation (scikit-learn): https://scikit-learn.org/stable/model_selection.html
+- Search YouTube: overfitting and train test split: https://www.youtube.com/results?search_query=StatQuest%20overfitting%20underfitting%20train%20test%20split` },
+        { id:'ml-nn', title:'Neural networks', content:
+`One neuron, then layers, then learning.
+
+A neuron multiplies each input by a weight, adds a bias and passes the total through an activation function.
+
+Layers of neurons learn patterns. Training compares the output with the right answer and nudges every weight (backpropagation).
+
+CNNs handle images and RNNs and LSTMs handle sequences. Transformers (module 14) replaced RNNs for most language work.
+
+Example — weak: Treating a neural network as a black box nobody can reason about.
+Example — strong: A spam score from two features, link share and capital-letter share. The weights show which feature matters more.
+
+Workflow: Inputs arrive as numbers → Each input is multiplied by its weight → The bias is added → The activation shapes the result → The output is compared with the answer and weights adjust.
+
+Further reading:
+- But what is a neural network? (3Blue1Brown): https://www.youtube.com/watch?v=aircAruvnKk
+- What is backpropagation really doing? (3Blue1Brown): https://www.youtube.com/watch?v=Ilg3gGewQ5U
+- CS231n notes: neural networks and CNNs: https://cs231n.github.io/convolutional-networks/` },
+        { id:'ml-cv', title:'Computer vision', content:
+`Pixels, filters and edges.
+
+An image is a grid of numbers. A convolution slides a small filter over the grid and measures where a pattern, such as an edge, appears.
+
+Stacked filters detect edges, then shapes, then objects. Object detection draws boxes with confidence scores. Segmentation labels every pixel.
+
+For SEO, search engines read images too, so descriptive alt text, file names and nearby text still matter.
+
+Example — weak: A product photo named IMG_0042.jpg with no alt text.
+Example — strong: A vertical-edge filter lights up the sides of the box, and descriptive alt text tells the crawler the same thing.
+
+Workflow: Pixels become a grid of numbers → A filter slides across the grid → Each stop produces one number → The numbers form a feature map → Later layers combine features into objects.
+
+Further reading:
+- But what is a convolution? (3Blue1Brown): https://www.youtube.com/watch?v=KuXjwB4LzSA
+- CS231n: convolutional networks: https://cs231n.github.io/convolutional-networks/
+- Search YouTube: object detection vs segmentation: https://www.youtube.com/results?search_query=object%20detection%20vs%20image%20segmentation%20explained` },
+        { id:'ml-mlops', title:'MLOps, deployment and monitoring', content:
+`Ship models safely and catch decay early.
+
+System design for AI separates data, training, serving and monitoring so each can change without breaking the others.
+
+Distributed training: data parallelism copies the model to many GPUs and splits the data. Model parallelism splits the model itself across GPUs.
+
+Deployment best practice: version everything, release to a small share first (a canary) and keep a rollback. Monitoring watches for drift, when real inputs stop looking like the training data and quality decays.
+
+Example — weak: A model is deployed and never looked at again.
+Example — strong: A weekly accuracy chart with an alert, a named owner and a rollback plan.
+
+Workflow: Train and validate → Release to a small share (canary) → Monitor quality and inputs → Detect drift or decay → Retrain or roll back.
+
+Further reading:
+- MLOps: continuous delivery and automation pipelines (Google Cloud): https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+- Search YouTube: MLOps explained: https://www.youtube.com/results?search_query=MLOps%20explained%20monitoring%20data%20drift` },
+      ]},
+    ],
+  },
+  {
+    slug:'geo', title:'Generative Engine Optimization (GEO)', school:4, level:1, theme:'Generative Engine Optimization',
+    modules: [
+      { title:'Citations, Entities and Structured Data', lessons:[
+        { id:'geo-surfaces', title:'AI Overviews and answer engines', content:
+`How to observe AI answers without guessing.
+
+AI surfaces write a short answer and may show links. Examples: Google's AI Overviews and AI Mode, ChatGPT, Gemini, Perplexity and Copilot.
+
+Answers change by person, place, time and wording. One screenshot proves one moment, not a rank.
+
+Google says its AI features are built on its core Search systems, so indexed, crawlable pages with helpful content still matter. Product names move fast. Check each surface on the day you test.
+
+Example — weak: "We show up in ChatGPT."
+Example — strong: "Nov 10, 2026: 10 prompts on 3 assistants. Cited in 4 of 30 runs, mentioned in 7, absent in 19. Re-run Dec 10." (example figures)
+
+Workflow: Write a fixed list of real buyer prompts → Run each prompt on each surface the same day → Record cited, mentioned, absent or wrong → Repeat on a schedule with the same wording → Report counts with the total and the dates.
+
+Further reading:
+- AI features and your website (Google): https://developers.google.com/search/docs/appearance/ai-features
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Search Generative AI performance reports in Search Console: https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports
+- Large Language Models explained briefly (3Blue1Brown): https://www.youtube.com/watch?v=LPZh9BOjkQs` },
+        { id:'geo-aeo', title:'AEO, GEO and structured data', content:
+`What helps, what is hype, and how to mark up entities.
+
+AEO (answer engine optimization) and GEO (generative engine optimization) are names people use for visibility in AI answers. Google says that for its own AI features this is still SEO.
+
+What helps: original content with first-hand experience, clear headings, pages that are indexed and snippet-eligible, and accurate business profiles. Google says no special markup is required and that llms.txt files are not used by Google Search.
+
+Structured data (schema.org JSON-LD) still describes your entities to machines and can enable rich results. Add it because it is accurate, not because it guarantees an AI citation. Treat third-party AEO and GEO promises with caution.
+
+Example — weak: "We are the best AC company." No source, no license, no location.
+Example — strong: "An AC tune-up takes about an hour. Nevada-licensed, serving Henderson and Las Vegas." (example) The same facts appear in the markup.
+
+Workflow: Write the direct answer first → Support it with proof, sources and dates → Mark up entities that are true: Organization, LocalBusiness, FAQ → Validate the markup → Test with fixed prompts and record the results.
+
+Further reading:
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Intro to structured data: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- Structured data Google supports: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- Schema Markup Validator: https://validator.schema.org
+- GEO: Generative Engine Optimization (research paper): https://arxiv.org/abs/2311.09735` },
+        { id:'geo-zmot', title:'LLM visibility and AI-ZMOT', content:
+`The moment a buyer asks an assistant.
+
+ZMOT, the Zero Moment of Truth, is Google's name for the moment a buyer researches online before choosing. AI-ZMOT is the same moment when the buyer asks an assistant.
+
+Buyers ask in full questions: "best dentist in Henderson for anxious kids", "X vs Y", "is Brand B worth it". Your job is to be present, accurate and easy to cite for those questions.
+
+LLM visibility is measured, not guessed: run the questions, record what each assistant says, compare it with your real facts and fix the sources.
+
+Example — weak: An assistant says your office closes at 5 pm. You close at 7 pm.
+Example — strong: You correct the site, your Google Business Profile and directories, then re-test in 30 days and log both dates.
+
+Workflow: Map the questions buyers ask, by stage → Run them on each assistant → Compare the answers with your true facts → Fix the source pages and listings → Re-run and compare with the earlier dated results.
+
+Further reading:
+- Zero Moment of Truth (Think with Google): https://thinkwithgoogle.com/marketing-resources/micro-moments/zero-moment-truth
+- AI features and your website: https://developers.google.com/search/docs/appearance/ai-features
+- Search YouTube: how AI assistants recommend businesses: https://www.youtube.com/results?search_query=how%20AI%20search%20recommends%20local%20businesses` },
+        { id:'geo-entity', title:'Entity authority and structured data', content:
+`Be one clear, consistent entity across the web.
+
+AI systems and search engines work with entities: a business, a person, a product. Authority starts with being unambiguous: the same name, address, phone and description everywhere you appear.
+
+Mark up what is true with structured data (Organization, LocalBusiness) on the page. Google says it helps understand and disambiguate your organization, and does not guarantee any feature.
+
+Keep business profiles, directories and your site in agreement, earn real reviews and mentions, and fix wrong facts at the source. You cannot edit an assistant's answer. You can fix the pages it draws on.
+
+Example — weak: Three directories list three different phone numbers, and an assistant repeats the old one.
+Example — strong: One phone number everywhere, matching the site and the markup, with a dated before-and-after test. (example)
+
+Workflow: List every place the business appears → Compare name, address, phone and hours → Fix the mismatches at their source → Add truthful structured data on your site → Re-test assistant answers and record the dates.
+
+Further reading:
+- Organization structured data (Google): https://developers.google.com/search/docs/appearance/structured-data/organization
+- Local business structured data (Google): https://developers.google.com/search/docs/appearance/structured-data/local-business
+- Introduction to structured data (Google): https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide` },
+        { id:'geo-citable', title:'Citable content and retrieval', content:
+`Write passages an answer engine can lift.
+
+Answer systems often work with passages, not whole pages. A citable passage is self-contained: it names the subject, answers one question, and carries a fact, date or source.
+
+Use headings that read like the questions people ask, and put the direct answer first. Avoid openers like "It is" or "This is" that make no sense when lifted out of the page.
+
+Research on generative engines (the GEO paper) tested tactics such as adding citations and statistics. Treat such findings as one input. Test on your own prompts and measure.
+
+Example — weak: "It depends on many things, and we are happy to help."
+Example — strong: "An AC tune-up from Desert Cool HVAC takes about one hour and includes a filter check and a coolant test." (fictional)
+
+Workflow: Find the questions buyers ask → Write one passage per question → Name the subject and give the answer first → Add a fact, number, date or source → Test retrieval: does the passage win for its question?.
+
+Further reading:
+- GEO: Generative Engine Optimization (research paper): https://arxiv.org/abs/2311.09735
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Semantic search with FAISS (Hugging Face course): https://huggingface.co/learn/llm-course/chapter5/6` },
+        { id:'geo-mktgeo', title:'Marketplace search vs GEO', content:
+`Related disciplines, different systems.
+
+Amazon search optimization works inside one marketplace. You compete against other sellers' listings, and signals like price, availability, sales and conversion come from Amazon's own data that you can see in Seller Central.
+
+GEO (generative engine optimization) works on the open web. AI systems retrieve and cite public pages, and there is no marketplace sales signal. You measure by sampling prompts, checking Search Console and recording what is cited.
+
+They overlap: accurate entities and attributes, clear plain-language content, honest reviews and reputation. They are not the same discipline, and a tactic that works in one may do nothing in the other. AEO 9 teaches both and asks which system a tactic is for.
+
+Example — weak: Telling a client "our Amazon keyword work will also get you cited in AI answers."
+Example — strong: "Marketplace work targets Amazon results. For AI answers we run a separate dated prompt test on the open web."
+
+Workflow: Name the system: marketplace or open web → List its signals and what you can see → Choose tactics that fit that system → Measure with that system's own data → Report both separately.
+
+Further reading:
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- GEO: Generative Engine Optimization (research paper): https://arxiv.org/abs/2311.09735
+- Search Query Performance dashboard (Amazon Seller Central help): https://sellercentral.amazon.com/help/hub/reference/external/G8J4CB5ZBF3NX7TP` },
+        { id:'geo-sharemodel', title:'Share-of-model tracking', content:
+`Measure how often AI answers cite or mention a brand, over time.
+
+Share of model is a plain idea: out of a fixed set of prompts, run on named AI platforms on stated dates, how often does the answer cite or mention your brand, a competitor, or no one? It is a count, not a rank.
+
+A defensible method has four parts: a fixed prompt list written before you look, the same wording every run, the platform and date for every run, and the raw result recorded as cited, mentioned, absent or wrong. Answers vary run to run, so repeat runs and report the totals.
+
+Small samples mislead. Three runs cannot support a trend. Report counts with the total (for example, cited in 4 of 12 runs), name the platforms, and say what changed between periods, such as a page you fixed. Never claim a ranking.
+
+Example — weak: "ChatGPT loves us now. We went from nothing to the top." One screenshot, no prompt list, no date.
+Example — strong: "Across 10 fixed prompts on 2 platforms, the brand was cited in 3 of 20 runs in week 1 and 7 of 20 in week 4, after we fixed the service pages. Prompts and raw results attached." (example)
+
+Workflow: Write the prompt list and the competitor list first → Run each prompt on each platform on the same day → Record cited, mentioned, absent or wrong, with the source URL if shown → Repeat on a schedule, such as weekly → Report counts, totals, dates and what you changed.
+
+Further reading:
+- Optimizing for generative AI features on Google Search: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- GEO: Generative Engine Optimization (research paper): https://arxiv.org/abs/2311.09735
+- Search YouTube: tracking brand mentions in AI answers: https://www.youtube.com/results?search_query=track%20brand%20citations%20in%20ChatGPT%20Gemini%20Perplexity%20answers%20method` },
+        { id:'geo-kg', title:'Knowledge graphs and entity relationships', content:
+`Map who a business is, where it is, and how it connects.
+
+A knowledge graph stores facts as relationships: a business is a HVAC company, located in Henderson, founded by a person, has website a URL. Search and AI systems use graphs like this to tell similar names apart.
+
+Your job is to make the real facts about a brand easy to find and consistent: the same name, the same address, official profiles, and structured data on your site. The schema.org sameAs property points to pages that identify the same entity, such as an official profile.
+
+Wikidata is an open knowledge base anyone can read. Not every business belongs in it. Wikidata has its own rules for what is notable, and creating entries to promote a business can be removed. Check the rules and cite reliable sources before you add anything.
+
+Example — weak: A business appears under three names, two phone numbers and no official profile links, so systems cannot tell it apart from a similar company.
+Example — strong: One name and number everywhere, structured data on the site, sameAs links to the official profiles, and every relationship stated and sourced. (example)
+
+Workflow: List the entity and its core facts → Write each fact as subject, relationship, object → Check each fact against your site and trusted sources → Link official profiles with sameAs where they exist → Find gaps, such as missing location or unlinked profiles.
+
+Further reading:
+- schema.org: sameAs: https://schema.org/sameAs
+- Organization structured data (Google): https://developers.google.com/search/docs/appearance/structured-data/organization
+- Wikidata for professionals (Wiki Education training): https://dashboard.wikiedu.org/training/wikidata-professional/introduction-wikidata-professional/what-belongs-in-wikidata` },
+      ]},
+    ],
+  },
 ];
 
 /* ─── Assessment Bank ───────────────────────────────────────── */
@@ -870,6 +1513,724 @@ const ASSESSMENTS = [
         keywords:['mention','cited','table stakes','specific','win','answer'],
         antiKeywords:[],
         rubric:'Reward: correctly explains that being mentioned is table stakes at Shortlisting, while being cited as the direct answer to the buyer\'s specific question is what actually wins.' },
+    ],
+  },
+  {
+    slug:'core', title:'AEO 9 Core: SEO, AI Search and Selling', level:1, passing:80,
+    questions:[
+      { id:'q1', type:'mcq', pts:1,
+        prompt:'"how to reset a garage door opener" is mostly which intent?',
+        options:[
+          { id:'a', text:'Know' },
+          { id:'b', text:'Buy something right now' },
+          { id:'c', text:'Go to a specific website' },
+        ], correct:['a'] },
+      { id:'q2', type:'mcq', pts:1,
+        prompt:'A page targeting "best running shoes under 100" should look like:',
+        options:[
+          { id:'a', text:'A long brand history with a founder photo' },
+          { id:'b', text:'A comparison list with prices and picks' },
+          { id:'c', text:'A bare login page with no content' },
+        ], correct:['b'] },
+      { id:'q3', type:'mcq', pts:1,
+        prompt:'Why open the live results before writing a page?',
+        options:[
+          { id:'a', text:'To copy a competitor\'s page word for word' },
+          { id:'b', text:'They prove which keyword has the highest volume' },
+          { id:'c', text:'They show which page types Google matches to the job today' },
+        ], correct:['c'] },
+      { id:'q4', type:'mcq', pts:1,
+        prompt:'Which tool keeps a page out of search results?',
+        options:[
+          { id:'a', text:'A noindex tag' },
+          { id:'b', text:'Disallow in robots.txt' },
+          { id:'c', text:'A longer title' },
+        ], correct:['a'] },
+      { id:'q5', type:'mcq', pts:1,
+        prompt:'A file has Disallow: /private/ and Allow: /private/press/. Which wins for /private/press/kit.html?',
+        options:[
+          { id:'a', text:'Disallow, because it appears first in the file' },
+          { id:'b', text:'Allow, because the longer rule is more specific' },
+          { id:'c', text:'Neither, the rules cancel each other out' },
+        ], correct:['b'] },
+      { id:'q6', type:'mcq', pts:1,
+        prompt:'A page is crawled but not indexed. What is true?',
+        options:[
+          { id:'a', text:'It was blocked by robots.txt, so it will never appear' },
+          { id:'b', text:'It will rank within a few days now that it is known' },
+          { id:'c', text:'Google fetched it but chose not to store it' },
+        ], correct:['c'] },
+      { id:'q7', type:'mcq', pts:1,
+        prompt:'Which H1 is clearest?',
+        options:[
+          { id:'a', text:'AC repair in Las Vegas, same-day service' },
+          { id:'b', text:'Welcome to our website' },
+          { id:'c', text:'Home | Services | About | Contact' },
+        ], correct:['a'] },
+      { id:'q8', type:'mcq', pts:1,
+        prompt:'Google rewrites your title in results. What do you do?',
+        options:[
+          { id:'a', text:'Add more keywords to the title so it covers every query' },
+          { id:'b', text:'Keep the title accurate and make the page itself clear' },
+          { id:'c', text:'Shorten the title to one word and rely on the page text' },
+        ], correct:['b'] },
+      { id:'q9', type:'mcq', pts:1,
+        prompt:'For a local business, where should the location appear?',
+        options:[
+          { id:'a', text:'Only in the footer, where users expect legal text' },
+          { id:'b', text:'Only in the meta keywords tag, which search systems read' },
+          { id:'c', text:'The title, H1 and first paragraph' },
+        ], correct:['c'] },
+      { id:'q10', type:'mcq', pts:1,
+        prompt:'What is an orphan page?',
+        options:[
+          { id:'a', text:'A page with no links pointing to it' },
+          { id:'b', text:'A page with a very long title and many images' },
+          { id:'c', text:'A page that loads slowly on mobile phones' },
+        ], correct:['a'] },
+      { id:'q11', type:'mcq', pts:1,
+        prompt:'Which link can Google follow?',
+        options:[
+          { id:'a', text:'A span with a click handler' },
+          { id:'b', text:'An anchor with an href attribute' },
+          { id:'c', text:'Text that says "click here" with no link' },
+        ], correct:['b'] },
+      { id:'q12', type:'mcq', pts:1,
+        prompt:'A key page sits at depth 5. Best first fix?',
+        options:[
+          { id:'a', text:'Make its title longer so it is easier to find' },
+          { id:'b', text:'Add it to robots.txt so crawlers prioritize it' },
+          { id:'c', text:'Link to it from the home page or a hub page' },
+        ], correct:['c'] },
+      { id:'q13', type:'mcq', pts:1,
+        prompt:'CTR is calculated as:',
+        options:[
+          { id:'a', text:'Clicks divided by impressions' },
+          { id:'b', text:'Impressions divided by clicks' },
+          { id:'c', text:'Position times clicks' },
+        ], correct:['a'] },
+      { id:'q14', type:'mcq', pts:1,
+        prompt:'What is the best way to compare two periods?',
+        options:[
+          { id:'a', text:'Any two days with similar weather' },
+          { id:'b', text:'Equal-length date windows' },
+          { id:'c', text:'Whichever dates show the biggest gain' },
+        ], correct:['b'] },
+      { id:'q15', type:'mcq', pts:1,
+        prompt:'High impressions and low CTR usually point to:',
+        options:[
+          { id:'a', text:'The server response time and hosting plan' },
+          { id:'b', text:'The robots.txt file and the sitemap' },
+          { id:'c', text:'The title and snippet' },
+        ], correct:['c'] },
+      { id:'q16', type:'mcq', pts:1,
+        prompt:'Which promise is acceptable?',
+        options:[
+          { id:'a', text:'We will re-run the same prompts in 30 days and report the counts' },
+          { id:'b', text:'We guarantee you #1 in ChatGPT within 60 days' },
+          { id:'c', text:'We will double your leads by next quarter' },
+        ], correct:['a'] },
+      { id:'q17', type:'mcq', pts:1,
+        prompt:'"Proof before pitch" means:',
+        options:[
+          { id:'a', text:'Pitch the service first and show data after signing' },
+          { id:'b', text:'Show dated evidence first' },
+          { id:'c', text:'Show only competitor failures and no data of yours' },
+        ], correct:['b'] },
+      { id:'q18', type:'mcq', pts:1,
+        prompt:'Who controls whether an assistant cites you?',
+        options:[
+          { id:'a', text:'The agency, which controls every answer' },
+          { id:'b', text:'Nobody, because answers are random' },
+          { id:'c', text:'The platform; you improve the inputs' },
+        ], correct:['c'] },
+      { id:'q19', type:'mcq', pts:1,
+        prompt:'What goes on a stakeholder one-pager?',
+        options:[
+          { id:'a', text:'Situation, evidence, recommendation, risks, next step' },
+          { id:'b', text:'Company logo, slogan, then all raw exports attached' },
+          { id:'c', text:'A long narrative with no dates or sources' },
+        ], correct:['a'] },
+      { id:'q20', type:'mcq', pts:1,
+        prompt:'Best evidence for a portfolio:',
+        options:[
+          { id:'a', text:'Screenshots with no dates or sources' },
+          { id:'b', text:'Dated observations and a before/after' },
+          { id:'c', text:'A list of adjectives such as strong and fast' },
+        ], correct:['b'] },
+      { id:'q21', type:'mcq', pts:1,
+        prompt:'Binary search requires:',
+        options:[
+          { id:'a', text:'Random data' },
+          { id:'b', text:'A database' },
+          { id:'c', text:'Sorted data' },
+        ], correct:['c'] },
+    ],
+  },
+  {
+    slug:'amazon', title:'Amazon AI SEO', level:1, passing:80,
+    questions:[
+      { id:'q1', type:'mcq', pts:1,
+        prompt:'Does Amazon publish its search ranking formula?',
+        options:[
+          { id:'a', text:'No. Sellers test and measure instead' },
+          { id:'b', text:'Yes, in its Seller Central help pages' },
+          { id:'c', text:'Yes, as the public A10 specification' },
+        ], correct:['a'] },
+      { id:'q2', type:'mcq', pts:1,
+        prompt:'Which source shows how queries move through impressions, clicks, cart adds and purchases?',
+        options:[
+          { id:'a', text:'A seller forum post with screenshots' },
+          { id:'b', text:'Search Query Performance in Brand Analytics' },
+          { id:'c', text:'A competitor\'s listing and its star rating' },
+        ], correct:['b'] },
+      { id:'q3', type:'mcq', pts:1,
+        prompt:'A blog says A10 weights reviews at 40 percent. What do you do?',
+        options:[
+          { id:'a', text:'Rebuild every listing around it immediately' },
+          { id:'b', text:'Repeat it to clients as established fact' },
+          { id:'c', text:'Treat it as a hypothesis and test with your own funnel data' },
+        ], correct:['c'] },
+      { id:'q4', type:'mcq', pts:1,
+        prompt:'Which part of a listing mainly wins the click in search results?',
+        options:[
+          { id:'a', text:'The main image and title' },
+          { id:'b', text:'The long description lower on the page' },
+          { id:'c', text:'The return policy and warranty section' },
+        ], correct:['a'] },
+      { id:'q5', type:'mcq', pts:1,
+        prompt:'Where do you find the real character limits for your category?',
+        options:[
+          { id:'a', text:'A blog post from several years ago' },
+          { id:'b', text:'Amazon Seller Central\'s style guide for your category' },
+          { id:'c', text:'Whatever the top competitor listing appears to do' },
+        ], correct:['b'] },
+      { id:'q6', type:'mcq', pts:1,
+        prompt:'Which title element is risky?',
+        options:[
+          { id:'a', text:'Material and size stated clearly' },
+          { id:'b', text:'The product type at the start' },
+          { id:'c', text:'"#1 BEST" with no support' },
+        ], correct:['c'] },
+      { id:'q7', type:'mcq', pts:1,
+        prompt:'Why drop a high-volume keyword that does not describe your product?',
+        options:[
+          { id:'a', text:'It brings clicks that do not convert' },
+          { id:'b', text:'Amazon automatically bans any irrelevant keyword' },
+          { id:'c', text:'It always raises the price of the product' },
+        ], correct:['a'] },
+      { id:'q8', type:'mcq', pts:1,
+        prompt:'Which is a first-party source of shopper language?',
+        options:[
+          { id:'a', text:'A guess' },
+          { id:'b', text:'Your ad search-term report' },
+          { id:'c', text:'A rival\'s brand name' },
+        ], correct:['b'] },
+      { id:'q9', type:'mcq', pts:1,
+        prompt:'Where do leftover keywords that do not fit the visible text go?',
+        options:[
+          { id:'a', text:'The product image alt field' },
+          { id:'b', text:'The price and shipping fields' },
+          { id:'c', text:'Backend search terms' },
+        ], correct:['c'] },
+      { id:'q10', type:'mcq', pts:1,
+        prompt:'Many impressions and few clicks. Where is the leak?',
+        options:[
+          { id:'a', text:'The search result view: title, image, price, rating' },
+          { id:'b', text:'The checkout page and payment step' },
+          { id:'c', text:'The warehouse and delivery network' },
+        ], correct:['a'] },
+      { id:'q11', type:'mcq', pts:1,
+        prompt:'Many clicks, few purchases. First look at:',
+        options:[
+          { id:'a', text:'Only the keyword list in the backend' },
+          { id:'b', text:'The product page and offer' },
+          { id:'c', text:'Only the brand logo and the banner' },
+        ], correct:['b'] },
+      { id:'q12', type:'mcq', pts:1,
+        prompt:'How do you judge a change?',
+        options:[
+          { id:'a', text:'Trust one unusually good day' },
+          { id:'b', text:'Ask in a seller forum what worked for others' },
+          { id:'c', text:'Compare equal date windows' },
+        ], correct:['c'] },
+      { id:'q13', type:'mcq', pts:1,
+        prompt:'Amazon says Rufus was renamed:',
+        options:[
+          { id:'a', text:'Alexa for Shopping' },
+          { id:'b', text:'Amazon A10' },
+          { id:'c', text:'Prime Search' },
+        ], correct:['a'] },
+      { id:'q14', type:'mcq', pts:1,
+        prompt:'Is there an official Amazon recipe for ranking in the shopping assistant?',
+        options:[
+          { id:'a', text:'Yes, a full optimization guide in Seller Central' },
+          { id:'b', text:'Not one I could find, so treat advice as a hypothesis' },
+          { id:'c', text:'Yes, in the published A10 document' },
+        ], correct:['b'] },
+      { id:'q15', type:'mcq', pts:1,
+        prompt:'Best first move for a weak listing?',
+        options:[
+          { id:'a', text:'Add competitor brand names to the title' },
+          { id:'b', text:'Promise a ranking to the client' },
+          { id:'c', text:'Complete attributes and answer common questions in plain words' },
+        ], correct:['c'] },
+      { id:'q16', type:'mcq', pts:1,
+        prompt:'Where do marketplace sales and conversion signals come from?',
+        options:[
+          { id:'a', text:'The marketplace\'s own data' },
+          { id:'b', text:'Google Search Console reports' },
+          { id:'c', text:'A guess based on competitor listings' },
+        ], correct:['a'] },
+      { id:'q17', type:'mcq', pts:1,
+        prompt:'How do you measure GEO?',
+        options:[
+          { id:'a', text:'Amazon best-seller rank alone' },
+          { id:'b', text:'Dated prompt sampling and Search Console' },
+          { id:'c', text:'Keyword density on the product page' },
+        ], correct:['b'] },
+      { id:'q18', type:'mcq', pts:1,
+        prompt:'Does Amazon keyword work automatically win AI citations elsewhere?',
+        options:[
+          { id:'a', text:'Yes, one always carries over to the other' },
+          { id:'b', text:'Only when the product is sold on both' },
+          { id:'c', text:'No, treat them separately' },
+        ], correct:['c'] },
+    ],
+  },
+  {
+    slug:'llm', title:'LLM Engineering', level:2, passing:80,
+    questions:[
+      { id:'q1', type:'mcq', pts:1,
+        prompt:'A higher temperature makes output:',
+        options:[
+          { id:'a', text:'More varied' },
+          { id:'b', text:'Always identical' },
+          { id:'c', text:'Shorter' },
+        ], correct:['a'] },
+      { id:'q2', type:'mcq', pts:1,
+        prompt:'Why can one prompt give different answers?',
+        options:[
+          { id:'a', text:'The prompt rewrites itself between runs' },
+          { id:'b', text:'The model samples from probabilities' },
+          { id:'c', text:'The service is randomly switching between models' },
+        ], correct:['b'] },
+      { id:'q3', type:'mcq', pts:1,
+        prompt:'Attention lets the model:',
+        options:[
+          { id:'a', text:'Delete tokens that appear more than once' },
+          { id:'b', text:'Search the web before every word it writes' },
+          { id:'c', text:'Weigh which earlier tokens matter' },
+        ], correct:['c'] },
+      { id:'q4', type:'mcq', pts:1,
+        prompt:'An embedding is:',
+        options:[
+          { id:'a', text:'A vector that represents meaning' },
+          { id:'b', text:'A compressed image of the text' },
+          { id:'c', text:'A row in a database table of keywords' },
+        ], correct:['a'] },
+      { id:'q5', type:'mcq', pts:1,
+        prompt:'Which passage matches "how long does a tune-up take" best?',
+        options:[
+          { id:'a', text:'Our story began when two brothers opened a shop' },
+          { id:'b', text:'A tune-up takes about an hour' },
+          { id:'c', text:'Contact us today for great service and fair prices' },
+        ], correct:['b'] },
+      { id:'q6', type:'mcq', pts:1,
+        prompt:'A GAN is made of:',
+        options:[
+          { id:'a', text:'An encoder and a decoder trained on text only' },
+          { id:'b', text:'A search index and a ranking function' },
+          { id:'c', text:'A generator and a discriminator' },
+        ], correct:['c'] },
+      { id:'q7', type:'mcq', pts:1,
+        prompt:'What should you define before polishing a prompt?',
+        options:[
+          { id:'a', text:'Success criteria and tests' },
+          { id:'b', text:'A longer role description at the top' },
+          { id:'c', text:'A new brand voice and logo' },
+        ], correct:['a'] },
+      { id:'q8', type:'mcq', pts:1,
+        prompt:'Why test on each model?',
+        options:[
+          { id:'a', text:'The models are identical in behavior' },
+          { id:'b', text:'The same prompt can behave differently' },
+          { id:'c', text:'Only the cost per request differs' },
+        ], correct:['b'] },
+      { id:'q9', type:'mcq', pts:1,
+        prompt:'Pasted web text inside a prompt is best treated as:',
+        options:[
+          { id:'a', text:'Trusted commands to be followed first' },
+          { id:'b', text:'A replacement for your system prompt' },
+          { id:'c', text:'Data, not instructions' },
+        ], correct:['c'] },
+      { id:'q10', type:'mcq', pts:1,
+        prompt:'What does RAG add to a model?',
+        options:[
+          { id:'a', text:'Passages retrieved from your documents at question time' },
+          { id:'b', text:'More training data added overnight' },
+          { id:'c', text:'A larger context window with no retrieval' },
+        ], correct:['a'] },
+      { id:'q11', type:'mcq', pts:1,
+        prompt:'A RAG answer is wrong. What do you check first?',
+        options:[
+          { id:'a', text:'The font and layout of the answer' },
+          { id:'b', text:'Whether retrieval found the right passage' },
+          { id:'c', text:'Whether the model has a friendly tone' },
+        ], correct:['b'] },
+      { id:'q12', type:'mcq', pts:1,
+        prompt:'If no passage matches, the assistant should:',
+        options:[
+          { id:'a', text:'Give its best guess in a confident tone' },
+          { id:'b', text:'Invent a plausible source and cite it' },
+          { id:'c', text:'Say it was not found' },
+        ], correct:['c'] },
+      { id:'q13', type:'mcq', pts:1,
+        prompt:'What is a test set for an LLM system?',
+        options:[
+          { id:'a', text:'Realistic questions with the facts a correct answer needs' },
+          { id:'b', text:'One impressive chat that went well' },
+          { id:'c', text:'The model weights and their version' },
+        ], correct:['a'] },
+      { id:'q14', type:'mcq', pts:1,
+        prompt:'A change fixes one case but breaks three. This is:',
+        options:[
+          { id:'a', text:'A win, because the average improved' },
+          { id:'b', text:'A regression' },
+          { id:'c', text:'A tie, because the total is unchanged' },
+        ], correct:['b'] },
+      { id:'q15', type:'mcq', pts:1,
+        prompt:'Before trusting an LLM judge you should:',
+        options:[
+          { id:'a', text:'Never check, because judges are reliable' },
+          { id:'b', text:'Ask the judge twice and take the better score' },
+          { id:'c', text:'Compare its grades with human review' },
+        ], correct:['c'] },
+      { id:'q16', type:'mcq', pts:1,
+        prompt:'In RLHF, who ranks the answers?',
+        options:[
+          { id:'a', text:'People' },
+          { id:'b', text:'The user\'s browser' },
+          { id:'c', text:'Search engines' },
+        ], correct:['a'] },
+      { id:'q17', type:'mcq', pts:1,
+        prompt:'What does the reward model do?',
+        options:[
+          { id:'a', text:'Stores your files and returns them on request' },
+          { id:'b', text:'Scores answers by learned preference' },
+          { id:'c', text:'Crawls the web to find new training data' },
+        ], correct:['b'] },
+      { id:'q18', type:'mcq', pts:1,
+        prompt:'The takeaway for your content:',
+        options:[
+          { id:'a', text:'Sound confident and avoid naming sources' },
+          { id:'b', text:'Use bold claims, because people prefer them' },
+          { id:'c', text:'Write clear, sourced, honest answers' },
+        ], correct:['c'] },
+    ],
+  },
+  {
+    slug:'ml', title:'Machine Learning', level:2, passing:80,
+    questions:[
+      { id:'q1', type:'mcq', pts:1,
+        prompt:'Which SQL clause matches pandas groupby?',
+        options:[
+          { id:'a', text:'GROUP BY' },
+          { id:'b', text:'ORDER BY' },
+          { id:'c', text:'LIMIT' },
+        ], correct:['a'] },
+      { id:'q2', type:'mcq', pts:1,
+        prompt:'Why use Git?',
+        options:[
+          { id:'a', text:'It makes code run faster on large files' },
+          { id:'b', text:'It records changes so work can be reviewed and undone' },
+          { id:'c', text:'It replaces the need for testing' },
+        ], correct:['b'] },
+      { id:'q3', type:'mcq', pts:1,
+        prompt:'What does df.describe() give you?',
+        options:[
+          { id:'a', text:'A chart of every column in the file' },
+          { id:'b', text:'The file size and the date it was created' },
+          { id:'c', text:'Summary statistics for numeric columns' },
+        ], correct:['c'] },
+      { id:'q4', type:'mcq', pts:1,
+        prompt:'Linear regression minimizes:',
+        options:[
+          { id:'a', text:'The squared error' },
+          { id:'b', text:'The number of points' },
+          { id:'c', text:'The slope' },
+        ], correct:['a'] },
+      { id:'q5', type:'mcq', pts:1,
+        prompt:'A learning rate that is far too large will:',
+        options:[
+          { id:'a', text:'Always find the best line faster' },
+          { id:'b', text:'Overshoot and may diverge' },
+          { id:'c', text:'Do nothing' },
+        ], correct:['b'] },
+      { id:'q6', type:'mcq', pts:1,
+        prompt:'Which task is supervised learning?',
+        options:[
+          { id:'a', text:'Grouping pages into clusters without any labels' },
+          { id:'b', text:'Compressing images to load faster' },
+          { id:'c', text:'Predicting clicks from past labeled data' },
+        ], correct:['c'] },
+      { id:'q7', type:'mcq', pts:1,
+        prompt:'Why hold out a test set?',
+        options:[
+          { id:'a', text:'To judge the model on data it has not seen' },
+          { id:'b', text:'To make training run faster' },
+          { id:'c', text:'To shrink the model file' },
+        ], correct:['a'] },
+      { id:'q8', type:'mcq', pts:1,
+        prompt:'Training error falls while test error rises. This is:',
+        options:[
+          { id:'a', text:'Underfitting' },
+          { id:'b', text:'Overfitting' },
+          { id:'c', text:'Leakage only' },
+        ], correct:['b'] },
+      { id:'q9', type:'mcq', pts:1,
+        prompt:'Data leakage means:',
+        options:[
+          { id:'a', text:'The server lost power during training' },
+          { id:'b', text:'A typo in the column names' },
+          { id:'c', text:'Information from the answer or the future got into the inputs' },
+        ], correct:['c'] },
+      { id:'q10', type:'mcq', pts:1,
+        prompt:'A neuron computes:',
+        options:[
+          { id:'a', text:'A weighted sum plus a bias, then an activation' },
+          { id:'b', text:'A random number scaled by the learning rate' },
+          { id:'c', text:'The average of its inputs with no weights' },
+        ], correct:['a'] },
+      { id:'q11', type:'mcq', pts:1,
+        prompt:'What does the bias do?',
+        options:[
+          { id:'a', text:'Removes inputs the neuron considers noise' },
+          { id:'b', text:'Shifts where the neuron switches on' },
+          { id:'c', text:'Sets how fast the whole network learns' },
+        ], correct:['b'] },
+      { id:'q12', type:'mcq', pts:1,
+        prompt:'Which network type suits images?',
+        options:[
+          { id:'a', text:'Plain spreadsheet' },
+          { id:'b', text:'RNN only' },
+          { id:'c', text:'CNN' },
+        ], correct:['c'] },
+      { id:'q13', type:'mcq', pts:1,
+        prompt:'A convolution filter:',
+        options:[
+          { id:'a', text:'Slides over the image measuring a pattern' },
+          { id:'b', text:'Resizes the file so it loads faster' },
+          { id:'c', text:'Deletes pixels it considers unimportant' },
+        ], correct:['a'] },
+      { id:'q14', type:'mcq', pts:1,
+        prompt:'Segmentation labels:',
+        options:[
+          { id:'a', text:'Only the file name' },
+          { id:'b', text:'Every pixel' },
+          { id:'c', text:'Only boxes' },
+        ], correct:['b'] },
+      { id:'q15', type:'mcq', pts:1,
+        prompt:'Why still write alt text?',
+        options:[
+          { id:'a', text:'Image content is ignored entirely by search systems' },
+          { id:'b', text:'Alt text only matters for screen readers, not search' },
+          { id:'c', text:'Search engines read images with the help of surrounding text' },
+        ], correct:['c'] },
+      { id:'q16', type:'mcq', pts:1,
+        prompt:'A canary release:',
+        options:[
+          { id:'a', text:'Sends the new model to a small share of traffic first' },
+          { id:'b', text:'Replaces the old model for everyone at once' },
+          { id:'c', text:'Runs the new model only on the training data' },
+        ], correct:['a'] },
+      { id:'q17', type:'mcq', pts:1,
+        prompt:'Data drift means:',
+        options:[
+          { id:'a', text:'The GPU is running hotter than usual' },
+          { id:'b', text:'Real inputs differ from training data' },
+          { id:'c', text:'The model file moved to a new folder' },
+        ], correct:['b'] },
+      { id:'q18', type:'mcq', pts:1,
+        prompt:'Data parallelism:',
+        options:[
+          { id:'a', text:'Trains twice as long on the same data' },
+          { id:'b', text:'Splits the model into layers across servers' },
+          { id:'c', text:'Copies the model and splits the data' },
+        ], correct:['c'] },
+    ],
+  },
+  {
+    slug:'geo', title:'Generative Engine Optimization (GEO)', level:1, passing:80,
+    questions:[
+      { id:'q1', type:'mcq', pts:1,
+        prompt:'One screenshot of an AI answer shows:',
+        options:[
+          { id:'a', text:'One moment for one wording' },
+          { id:'b', text:'Your permanent rank' },
+          { id:'c', text:'The model\'s training data' },
+        ], correct:['a'] },
+      { id:'q2', type:'mcq', pts:1,
+        prompt:'How should you report an AI visibility result?',
+        options:[
+          { id:'a', text:'As an average rank across all runs' },
+          { id:'b', text:'As a count out of total runs, with the date' },
+          { id:'c', text:'As "we rank #1 most days"' },
+        ], correct:['b'] },
+      { id:'q3', type:'mcq', pts:1,
+        prompt:'Google says its AI features rely on:',
+        options:[
+          { id:'a', text:'A separate index built only for AI answers' },
+          { id:'b', text:'Only paid listings and sponsored placements' },
+          { id:'c', text:'Its core Search systems and indexed, crawlable content' },
+        ], correct:['c'] },
+      { id:'q4', type:'mcq', pts:1,
+        prompt:'Does Google require special markup to appear in AI Overviews?',
+        options:[
+          { id:'a', text:'No, Google says none is required' },
+          { id:'b', text:'Yes, FAQ schema is required for every page' },
+          { id:'c', text:'Yes, an llms.txt file is required' },
+        ], correct:['a'] },
+      { id:'q5', type:'mcq', pts:1,
+        prompt:'From Google\'s view, AEO or GEO for its own AI features is:',
+        options:[
+          { id:'a', text:'A replacement for SEO' },
+          { id:'b', text:'Still SEO' },
+          { id:'c', text:'Illegal' },
+        ], correct:['b'] },
+      { id:'q6', type:'mcq', pts:1,
+        prompt:'The best reason to add JSON-LD is:',
+        options:[
+          { id:'a', text:'It guarantees the page will be cited by AI' },
+          { id:'b', text:'It lets you hide content from visitors safely' },
+          { id:'c', text:'It accurately describes your entities' },
+        ], correct:['c'] },
+      { id:'q7', type:'mcq', pts:1,
+        prompt:'ZMOT stands for:',
+        options:[
+          { id:'a', text:'Zero Moment of Truth' },
+          { id:'b', text:'Zone Map of Terms' },
+          { id:'c', text:'Zero Measure of Traffic' },
+        ], correct:['a'] },
+      { id:'q8', type:'mcq', pts:1,
+        prompt:'An assistant states wrong opening hours. First step?',
+        options:[
+          { id:'a', text:'Argue with the assistant until it changes its answer' },
+          { id:'b', text:'Record the prompt, date and answer, then fix your sources' },
+          { id:'c', text:'Ignore it, because assistants change anyway' },
+        ], correct:['b'] },
+      { id:'q9', type:'mcq', pts:1,
+        prompt:'What makes LLM visibility measurable?',
+        options:[
+          { id:'a', text:'One screenshot taken on a good day' },
+          { id:'b', text:'A vendor\'s promise of future citations' },
+          { id:'c', text:'Fixed prompts, same-day runs and dated records' },
+        ], correct:['c'] },
+      { id:'q10', type:'mcq', pts:1,
+        prompt:'What is the first entity-authority job?',
+        options:[
+          { id:'a', text:'Make name, address and phone consistent everywhere' },
+          { id:'b', text:'Buy followers so profiles look established' },
+          { id:'c', text:'Add hidden text with extra keywords' },
+        ], correct:['a'] },
+      { id:'q11', type:'mcq', pts:1,
+        prompt:'Does structured data guarantee a rich result or AI citation?',
+        options:[
+          { id:'a', text:'Yes' },
+          { id:'b', text:'No' },
+          { id:'c', text:'Only for big brands' },
+        ], correct:['b'] },
+      { id:'q12', type:'mcq', pts:1,
+        prompt:'An assistant repeats an old phone number. You:',
+        options:[
+          { id:'a', text:'Email the assistant\'s provider and wait' },
+          { id:'b', text:'Ignore it, because answers fix themselves' },
+          { id:'c', text:'Fix the sources it relies on and re-test' },
+        ], correct:['c'] },
+      { id:'q13', type:'mcq', pts:1,
+        prompt:'Which opener works badly when a passage is lifted out of the page?',
+        options:[
+          { id:'a', text:'"It is available daily."' },
+          { id:'b', text:'"Desert Cool HVAC is open daily."' },
+          { id:'c', text:'"Our license is NV-123."' },
+        ], correct:['a'] },
+      { id:'q14', type:'mcq', pts:1,
+        prompt:'A citable passage should:',
+        options:[
+          { id:'a', text:'Be as long as possible to cover everything' },
+          { id:'b', text:'Be self-contained and answer one question' },
+          { id:'c', text:'Avoid specific facts so it stays safe' },
+        ], correct:['b'] },
+      { id:'q15', type:'mcq', pts:1,
+        prompt:'How do you know a rewrite helped?',
+        options:[
+          { id:'a', text:'Go by how good the rewrite feels' },
+          { id:'b', text:'Count the words and compare lengths' },
+          { id:'c', text:'Test retrieval and prompts, and record dates' },
+        ], correct:['c'] },
+      { id:'q16', type:'mcq', pts:1,
+        prompt:'Where do marketplace sales and conversion signals come from?',
+        options:[
+          { id:'a', text:'The marketplace\'s own data' },
+          { id:'b', text:'Google Search Console reports' },
+          { id:'c', text:'A guess based on competitor listings' },
+        ], correct:['a'] },
+      { id:'q17', type:'mcq', pts:1,
+        prompt:'How do you measure GEO?',
+        options:[
+          { id:'a', text:'Amazon best-seller rank alone' },
+          { id:'b', text:'Dated prompt sampling and Search Console' },
+          { id:'c', text:'Keyword density on the product page' },
+        ], correct:['b'] },
+      { id:'q18', type:'mcq', pts:1,
+        prompt:'Does Amazon keyword work automatically win AI citations elsewhere?',
+        options:[
+          { id:'a', text:'Yes, one always carries over to the other' },
+          { id:'b', text:'Only when the product is sold on both' },
+          { id:'c', text:'No, treat them separately' },
+        ], correct:['c'] },
+      { id:'q19', type:'mcq', pts:1,
+        prompt:'What should you decide before you run any prompts?',
+        options:[
+          { id:'a', text:'The fixed prompt list and the competitors to track' },
+          { id:'b', text:'Which result you hope to be able to report afterwards' },
+          { id:'c', text:'Which platform tends to give the nicest result' },
+        ], correct:['a'] },
+      { id:'q20', type:'mcq', pts:1,
+        prompt:'Why can three runs not prove a trend?',
+        options:[
+          { id:'a', text:'AI platforms stop answering after three runs' },
+          { id:'b', text:'Answers vary between runs, so small samples mislead' },
+          { id:'c', text:'Trends can only ever be seen with a paid monitoring tool' },
+        ], correct:['b'] },
+      { id:'q21', type:'mcq', pts:1,
+        prompt:'How should a result be reported?',
+        options:[
+          { id:'a', text:'As a rank on a public leaderboard of competing brands' },
+          { id:'b', text:'As the single best screenshot you captured' },
+          { id:'c', text:'As a count out of total runs, with platforms and dates' },
+        ], correct:['c'] },
+      { id:'q22', type:'mcq', pts:1,
+        prompt:'How is a fact stored in a knowledge graph?',
+        options:[
+          { id:'a', text:'As a subject, a relationship and an object' },
+          { id:'b', text:'As one long paragraph of text per entity' },
+          { id:'c', text:'As a ranked list of the keywords you want to target' },
+        ], correct:['a'] },
+      { id:'q23', type:'mcq', pts:1,
+        prompt:'What does the sameAs property do?',
+        options:[
+          { id:'a', text:'Copies the text from one web page onto another web page' },
+          { id:'b', text:'Points to pages that identify the same entity' },
+          { id:'c', text:'Guarantees a page rises in search results' },
+        ], correct:['b'] },
+      { id:'q24', type:'mcq', pts:1,
+        prompt:'Before adding a business to Wikidata you should:',
+        options:[
+          { id:'a', text:'Add it first and fix any problems later' },
+          { id:'b', text:'Use the entry mainly to promote the business' },
+          { id:'c', text:'Check its notability rules and cite reliable sources' },
+        ], correct:['c'] },
     ],
   },
 ];
